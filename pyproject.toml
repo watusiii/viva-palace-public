@@ -17,3 +17,6 @@ palace = "palace.cli:main"
 
 [tool.setuptools]
 packages = ["palace"]
+
+[tool.setuptools.package-data]
+palace = ["viewer/*"]

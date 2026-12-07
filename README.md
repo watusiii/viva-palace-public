@@ -51,6 +51,15 @@ The engine and your palace are separate. One engine, as many palaces as you like
 Which palace a command uses: `--palace PATH`, else `$PALACE`, else the nearest `palace.db` above you (like git).
 `palace where` tells you.
 
+## See it
+
+```
+palace build         # writes your palace as .js files plus a viewer
+```
+
+Open the `index.html` it writes. Every room is a box, its statues stand on top, height is depth.
+Click a letter to step inside.
+
 ## The rules
 
 - **Address** `A/4/5/7`: letter A, slot 4, slot 5, slot 7. The address is the key to everything.
@@ -67,6 +76,7 @@ More in [docs/concepts.md](docs/concepts.md). Every command: `palace help`.
 | `palace/store.py` | where a palace lives, how it opens, the tables, read/write one statue |
 | `palace/cli.py` | every command |
 | `palace/net.py` | the network: people and links, plain tables |
+| `palace/viewer/` | the 3D view: `tree.js` turns rows into a tree, `iso.js` draws it as nested boxes |
 
 ## License
 

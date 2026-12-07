@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>palace</title>
+<style>
+  html, body { margin:0; height:100%; background:#18191b; color:#d4d1ca; font:12px ui-monospace, Consolas, monospace; }
+  body { display:flex; flex-direction:column; align-items:center; }
+  canvas { width:min(92vw, 900px); height:min(68vh, 620px); margin-top:4vh; }
+  #addr { margin-top:10px; letter-spacing:2px; min-height:1.5em; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:14px; max-width:700px; }
+  nav button { font:inherit; background:none; color:#8b8881; border:1px solid #2d2e31; padding:3px 7px; cursor:pointer; }
+  nav button:hover, nav button.on { color:#fff; border-color:#c8602a; }
+</style>
+</head>
+<body>
+<canvas id="iso"></canvas>
+<div id="addr"></div>
+<nav id="nav"></nav>
+<script src="A.js"></script><script src="B.js"></script><script src="C.js"></script><script src="D.js"></script>
+<script src="E.js"></script><script src="F.js"></script><script src="G.js"></script><script src="H.js"></script>
+<script src="I.js"></script><script src="J.js"></script><script src="K.js"></script><script src="L.js"></script>
+<script src="M.js"></script><script src="N.js"></script><script src="O.js"></script><script src="P.js"></script>
+<script src="Q.js"></script><script src="R.js"></script><script src="S.js"></script><script src="T.js"></script>
+<script src="U.js"></script><script src="V.js"></script><script src="W.js"></script><script src="X.js"></script>
+<script src="Y.js"></script><script src="Z.js"></script>
+<script src="tree.js"></script>
+<script src="iso.js"></script>
+<script>
+// The palace as packed nested boxes. Every room is a box, its statues stand on it, height is depth.
+// Made by `palace build`. Click a letter to step inside; click it again to come back out.
+const tree = PAL.tree(PAL.palace || {});
+const view = PAL.isoView(document.getElementById("iso"), tree, { accent: [200, 96, 42], base: [70, 72, 76], gap: "#18191b" });
+const label = document.getElementById("addr"), nav = document.getElementById("nav");
+let focus = "";
+function show() {
+  view.draw({ focus });
+  const n = focus ? tree.get(focus) : null;
+  label.textContent = focus ? `${focus}  ${n.name || ""}` : `${tree.all().length - 27} statues`;
+  [...nav.children].forEach(b => b.classList.toggle("on", b.textContent === focus));
+}
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(L => {
+  const b = document.createElement("button"); b.textContent = L;
+  b.onclick = () => { focus = focus === L ? "" : L; show(); };
+  nav.appendChild(b);
+});
+addEventListener("resize", show);
+show();
+</script>
+</body>
+</html>
