@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "palace"
+version = "0.1.0"
+description = "A memory palace for AI prompts: addressed statues whose atoms cascade into one brief."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Law Watusi" }]
+dependencies = []
+
+[project.scripts]
+palace = "palace.cli:main"
+
+[tool.setuptools]
+packages = ["palace"]

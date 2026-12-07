@@ -1,0 +1,7 @@
+# a palace's data never lives in the engine repo
+*.db
+*.db-journal
+__pycache__/
+*.egg-info/
+build/
+dist/

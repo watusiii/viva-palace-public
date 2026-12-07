@@ -1,0 +1,73 @@
+# palace
+
+A memory palace for AI prompts.
+
+You store taste as **atoms** (`#003366`, `400gsm`, `35mm`) on **statues** at fixed **addresses** (`S/0/0`).
+Ask for a brief and the atoms **cascade**: the letter's, then each parent room's, then the statue's own.
+General first, specific last. Like CSS, for prompts.
+
+```
+$ palace brief S/0/0
+brief:
+  from: [S/0/0 First hoodie]
+color:
+  # S SWIM
+  navy: #003366
+  steel: #336699
+  # S/0/0 First hoodie
+  accent: #6699CC
+fabric:
+  # S/0 Hoodies
+  weight: 400gsm
+```
+
+One SQLite file. No server, no API key, no dependencies. Cheap enough for an agent to call on every turn.
+
+## Install
+
+```
+git clone https://github.com/watusiii/viva-palace-public
+pip install -e viva-palace-public
+```
+
+Update, wherever it's installed:
+
+```
+palace update        # same as: git pull, in the folder you cloned
+```
+
+## Start a palace
+
+```
+palace init                                  # palace.db in this folder, 26 empty letters
+palace set S name "SWIM"
+palace set S atoms '{"color": {"navy": "#003366"}}'
+palace add S/0 "Hoodies" --atoms '{"fabric": {"weight": "400gsm"}}'
+palace add S/0/+ "First hoodie"              # + takes the next free slot
+palace brief S/0/0
+```
+
+The engine and your palace are separate. One engine, as many palaces as you like.
+Which palace a command uses: `--palace PATH`, else `$PALACE`, else the nearest `palace.db` above you (like git).
+`palace where` tells you.
+
+## The rules
+
+- **Address** `A/4/5/7`: letter A, slot 4, slot 5, slot 7. The address is the key to everything.
+- **26 slots per room** (0-25). A full room forces you to curate.
+- **Places never move.** Adding never shifts anything, so an address in an old prompt still means the same thing.
+- **Content is authored.** You decide what goes in. Store what matters, not everything.
+
+More in [docs/concepts.md](docs/concepts.md). Every command: `palace help`.
+
+## The code
+
+| file | what it is |
+|---|---|
+| `palace/store.py` | where a palace lives, how it opens, the tables, read/write one statue |
+| `palace/cli.py` | every command |
+| `palace/net.py` | the network: people and links, plain tables |
+
+## License
+
+MIT
