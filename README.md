@@ -1,5 +1,7 @@
 # palace
 
+![A working palace: 26 letters, 295 statues, height is depth](assets/palace.png)
+
 A memory palace for AI prompts.
 
 You store taste as **atoms** (`#003366`, `400gsm`, `35mm`) on **statues** at fixed **addresses** (`S/0/0`).
@@ -59,6 +61,8 @@ palace build         # writes your palace as .js files plus a viewer
 
 Open the `index.html` it writes. Every room is a box, its statues stand on top, height is depth.
 Click a letter to step inside.
+
+![Stepping into letters A, C, T and V of a working palace](assets/walk.gif)
 
 ## The rules
 
